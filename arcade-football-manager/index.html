@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Arcade Football Manager</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2747'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Cpath d='M16 11l4.8 3.5-1.8 5.6h-6l-1.8-5.6z' fill='%230f2747'/%3E%3C/svg%3E">
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1a30; color: #fff;
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+      .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+      .game { position: relative; }
+      canvas { display: block; width: 100%; height: 100%; outline: none; background: #0b1a30; }
+      .cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+        padding: 24px; box-sizing: border-box; text-align: center; background: linear-gradient(160deg, #15376a, #0b1a30 70%); }
+      .cover[hidden] { display: none; }
+      .title { font-size: clamp(22px, 4.6vw, 46px); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+      .bar { width: min(420px, 70vw); height: 14px; border-radius: 7px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+      .fill { width: 0; height: 100%; border-radius: 7px; background: #ffc629; transition: width .2s linear; }
+      .note { font-size: 16px; line-height: 1.45; opacity: .85; max-width: 520px; }
+      .cover button { font: 700 18px "Segoe UI", Roboto, sans-serif; color: #17233a; background: #ffc629; border: 0; border-radius: 10px;
+        padding: 14px 28px; cursor: pointer; }
+      .full { position: fixed; left: 0; top: 0; width: 26px; height: 26px; padding: 6px; box-sizing: border-box; border: 0;
+        background: rgba(11, 26, 48, .55); border-radius: 0 0 9px 0; cursor: pointer; opacity: .55; }
+      .full:hover { opacity: 1; }
+      .full[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <div class="game" id="game"><canvas id="canvas" width="1280" height="720" tabindex="-1"></canvas></div>
+      <button class="full" id="full" hidden><svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.4"><path d="M1.5 6V1.5H6M12 1.5h4.5V6M16.5 12v4.5H12M6 16.5H1.5V12"/></svg></button>
+    </div>
+    <div class="cover" id="loading">
+      <div class="title">Arcade Football Manager</div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <div class="note" id="loadingNote"></div>
+    </div>
+    <div class="cover" id="message" hidden>
+      <div class="note" id="messageText"></div>
+      <button id="messageButton"></button>
+    </div>
+    <div class="cover" id="turn" hidden><div class="note" id="turnText"></div></div>
+
+    <script>
+      var turkish = /^tr/i.test(navigator.language || "");
+      var texts = turkish ? {
+        loading: "Yükleniyor… İlk açılış biraz sürebilir.",
+        turn: "Oyun yatay oynanıyor. Telefonunu yan çevir.",
+        elsewhere: "Oyun başka bir sekmede açık. Kaydın karışmaması için aynı anda tek sekmede oynanabiliyor.",
+        here: "Burada devam et",
+        stopped: "Görüntü durdu. Sayfayı yenileyince kaldığın yerden devam edersin.",
+        failed: "Oyun açılamadı.",
+        reload: "Yenile",
+        full: "Tam ekran"
+      } : {
+        loading: "Loading… The first start can take a while.",
+        turn: "The game is played in landscape. Turn your phone.",
+        elsewhere: "The game is open in another tab. It runs in one tab at a time so that your save stays safe.",
+        here: "Continue here",
+        stopped: "The picture stopped. Reload the page to continue where you left off.",
+        failed: "The game could not start.",
+        reload: "Reload",
+        full: "Full screen"
+      };
+
+      function byId(id) { return document.getElementById(id); }
+      var canvas = byId("canvas"), stage = byId("stage"), game = byId("game");
+      byId("loadingNote").textContent = texts.loading;
+      byId("turnText").textContent = texts.turn;
+      byId("full").title = texts.full;
+
+      function showMessage(text, button, onClick) {
+        byId("messageText").textContent = text;
+        byId("messageButton").textContent = button;
+        byId("messageButton").onclick = onClick;
+        byId("message").hidden = false;
+      }
+
+      // The canvas fills the window between a tablet's and a long phone's shape; a phone held upright is asked to turn.
+      var NARROWEST = 4 / 3, WIDEST = 20 / 9;
+      var touch = window.matchMedia("(pointer: coarse)").matches;
+      function fit() {
+        var width = window.innerWidth, height = window.innerHeight;
+        byId("turn").hidden = !(touch && height > width);
+        game.style.width = Math.floor(Math.min(width, height * WIDEST)) + "px";
+        game.style.height = Math.floor(Math.min(height, width / NARROWEST)) + "px";
+      }
+      window.addEventListener("resize", fit);
+      fit();
+      document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+      // One tab owns the save: every write copies the whole file tree of the page into IndexedDB, so an old tab would put
+      // its old career back over a newer one. A page whose lock is taken over reloads and waits behind the message.
+      var LOCK = "arcade-football.save", RETRIES = 5, RETRY_MS = 200;
+      function claim(steal) {
+        if (!navigator.locks) return Promise.resolve(true);
+        return new Promise(function (resolve) {
+          navigator.locks.request(LOCK, steal ? { steal: true } : { ifAvailable: true }, function (lock) {
+            resolve(!!lock);
+            return lock ? new Promise(function () {}) : undefined;
+          }).catch(function () { location.reload(); });
+        });
+      }
+      function claimSoon(tries) {
+        return claim(false).then(function (owned) {
+          if (owned || tries <= 0) return owned;
+          return new Promise(function (resolve) { setTimeout(resolve, RETRY_MS); }).then(function () { return claimSoon(tries - 1); });
+        });
+      }
+
+      // The player cannot restore a lost graphics context (phones drop it in the background): the page reloads, and after
+      // several losses in a row it asks instead.
+      var LOSSES = "arcade-football.losses", LOSS_WINDOW_MS = 60000, MAX_RELOADS = 3;
+      canvas.addEventListener("webglcontextlost", function () {
+        var now = Date.now(), recent = [];
+        try { recent = JSON.parse(sessionStorage.getItem(LOSSES) || "[]").filter(function (t) { return now - t < LOSS_WINDOW_MS; }); } catch (e) {}
+        if (recent.length >= MAX_RELOADS) { showMessage(texts.stopped, texts.reload, function () { location.reload(); }); return; }
+        recent.push(now);
+        try { sessionStorage.setItem(LOSSES, JSON.stringify(recent)); } catch (e) {}
+        setTimeout(function () { location.reload(); }, 1000);
+      });
+
+      var buildUrl = "Build";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/WebGLRelease.data.unityweb",
+        frameworkUrl: buildUrl + "/WebGLRelease.framework.js.unityweb",
+        codeUrl: buildUrl + "/WebGLRelease.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Mursel Senay",
+        productName: "Arcade Football Manager",
+        productVersion: "0.1.0",
+        // Files in persistentDataPath (the save) go to IndexedDB on every write; without this they are lost with the tab.
+        autoSyncPersistentDataPath: true,
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        showBanner: function (text, type) { console[type === "error" ? "error" : "warn"](text); }
+      };
+
+      function start() {
+        byId("message").hidden = true;
+        try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+        var script = document.createElement("script");
+        script.src = buildUrl + "/WebGLRelease.loader.js";
+        script.onerror = function () { showMessage(texts.failed, texts.reload, function () { location.reload(); }); };
+        script.onload = function () {
+          createUnityInstance(canvas, config, function (progress) { byId("fill").style.width = 100 * progress + "%"; }).then(function () {
+            byId("loading").hidden = true;
+            if (stage.requestFullscreen) {
+              byId("full").hidden = false;
+              byId("full").onclick = function () {
+                if (document.fullscreenElement) { document.exitFullscreen(); return; }
+                stage.requestFullscreen().then(function () {
+                  if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
+                }).catch(function () {});
+              };
+              document.addEventListener("fullscreenchange", function () { byId("full").hidden = !!document.fullscreenElement; });
+            }
+          }).catch(function (error) {
+            console.error(error);
+            showMessage(texts.failed + " " + error, texts.reload, function () { location.reload(); });
+          });
+        };
+        document.body.appendChild(script);
+      }
+
+      claimSoon(RETRIES).then(function (owned) {
+        if (owned) { start(); return; }
+        showMessage(texts.elsewhere, texts.here, function () { claim(true).then(start); });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,241 @@
+<linker>
+  <assembly fullname="Game.App, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="Game.App.SceneContext" preserve="all" />
+  </assembly>
+  <assembly fullname="Game.Presentation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="Game.Presentation.Clubs.TownStage" preserve="all" />
+    <type fullname="Game.Presentation.Input.WorldInputReceiver" preserve="all" />
+    <type fullname="Game.Presentation.Input.WorldPhysicsRaycaster" preserve="all" />
+    <type fullname="Game.Presentation.Matches.View.AssistantBooth" preserve="all" />
+    <type fullname="Game.Presentation.Matches.View.MatchFigure" preserve="all" />
+    <type fullname="Game.Presentation.Matches.View.MatchStage" preserve="all" />
+    <type fullname="Game.Presentation.Matches.View.PortraitStudio" preserve="all" />
+    <type fullname="Game.Presentation.Clubs.TownPerson" preserve="nothing" serialized="true" />
+  </assembly>
+  <assembly fullname="Game.Services, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="Game.Services.Audio.SoundBank" preserve="all" />
+    <type fullname="Game.Services.Audio.MusicDef" preserve="nothing" serialized="true" />
+    <type fullname="Game.Services.Audio.SoundDef" preserve="nothing" serialized="true" />
+    <type fullname="Game.Services.Audio.SoundSettings" preserve="nothing" serialized="true" />
+  </assembly>
+  <assembly fullname="Game.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="Game.UI.Ads.AdOverlayView" preserve="all" />
+    <type fullname="Game.UI.Common.ButtonFeedback" preserve="all" />
+    <type fullname="Game.UI.Common.ToastView" preserve="all" />
+    <type fullname="Game.UI.DebugTools.DebugActionButton" preserve="all" />
+    <type fullname="Game.UI.DebugTools.DebugDropdownScroll" preserve="all" />
+    <type fullname="Game.UI.DebugTools.DebugLevelIndex" preserve="all" />
+    <type fullname="Game.UI.DebugTools.DebugOverlayView" preserve="all" />
+    <type fullname="Game.UI.DebugTools.DebugPanelView" preserve="all" />
+    <type fullname="Game.UI.DebugTools.DebugTapTarget" preserve="all" />
+    <type fullname="Game.UI.Effects.BuntingRopeGraphic" preserve="all" />
+    <type fullname="Game.UI.Effects.LightRaysGraphic" preserve="all" />
+    <type fullname="Game.UI.Effects.RewardFlyView" preserve="all" />
+    <type fullname="Game.UI.Effects.RewardTapCatcher" preserve="all" />
+    <type fullname="Game.UI.Framework.AdaptiveCanvasScaler" preserve="all" />
+    <type fullname="Game.UI.Framework.CultureUpperCase" preserve="all" />
+    <type fullname="Game.UI.Framework.PageScrollRect" preserve="all" />
+    <type fullname="Game.UI.Framework.PopupCardScaler" preserve="all" />
+    <type fullname="Game.UI.Framework.PopupPanelFitter" preserve="all" />
+    <type fullname="Game.UI.Framework.SafeAreaBleed" preserve="all" />
+    <type fullname="Game.UI.Framework.SafeAreaFitter" preserve="all" />
+    <type fullname="Game.UI.Framework.TextGrowBox" preserve="all" />
+    <type fullname="Game.UI.Framework.TextMinHeight" preserve="all" />
+    <type fullname="Game.UI.Framework.UiChromeGraphic" preserve="all" />
+    <type fullname="Game.UI.Framework.UiChromePress" preserve="all" />
+    <type fullname="Game.UI.Framework.UiIconTextGroup" preserve="all" />
+    <type fullname="Game.UI.Framework.UiRowGroup" preserve="all" />
+    <type fullname="Game.UI.Framework.UiTextFit" preserve="all" />
+    <type fullname="Game.UI.Framework.UiTextLayer" preserve="all" />
+    <type fullname="Game.UI.Framework.UiTextWave" preserve="all" />
+    <type fullname="Game.UI.Framework.UiVerticalGradient" preserve="all" />
+    <type fullname="Game.UI.Screens.AllLevels.AllLevelsView" preserve="all" />
+    <type fullname="Game.UI.Screens.Clubs.HomeClubView" preserve="all" />
+    <type fullname="Game.UI.Screens.Clubs.PitchGraphic" preserve="all" />
+    <type fullname="Game.UI.Screens.Clubs.SquadCardView" preserve="all" />
+    <type fullname="Game.UI.Screens.Clubs.SquadScreenView" preserve="all" />
+    <type fullname="Game.UI.Screens.Clubs.WelcomeView" preserve="all" />
+    <type fullname="Game.UI.Screens.Coins.NotEnoughCoinsView" preserve="all" />
+    <type fullname="Game.UI.Screens.Consent.ConsentPopupView" preserve="all" />
+    <type fullname="Game.UI.Screens.Fail.FailView" preserve="all" />
+    <type fullname="Game.UI.Screens.Home.HomeCarouselView" preserve="all" />
+    <type fullname="Game.UI.Screens.Home.HomeScreenView" preserve="all" />
+    <type fullname="Game.UI.Screens.Home.HomeTabBarView" preserve="all" />
+    <type fullname="Game.UI.Screens.Home.HomeWorldTouch" preserve="all" />
+    <type fullname="Game.UI.Screens.Home.LivesInfoView" preserve="all" />
+    <type fullname="Game.UI.Screens.LevelStartPopup.LevelStartView" preserve="all" />
+    <type fullname="Game.UI.Screens.Lives.OutOfLivesView" preserve="all" />
+    <type fullname="Game.UI.Screens.Loading.LoadingRetryView" preserve="all" />
+    <type fullname="Game.UI.Screens.LoseLife.LoseLifeView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.ChangesPanelView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.HalfTimeView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchBannerView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchChoiceRow" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchControlsView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchDockView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchHudView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchPanel" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchPlayerCard" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchReasonRow" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchResultView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchStatisticRow" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchSummaryView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.TacticsPanelView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.TouchlineView" preserve="all" />
+    <type fullname="Game.UI.Screens.MessagePopupView" preserve="all" />
+    <type fullname="Game.UI.Screens.Offer.OfferPopupView" preserve="all" />
+    <type fullname="Game.UI.Screens.OutOfCoins.OutOfCoinsView" preserve="all" />
+    <type fullname="Game.UI.Screens.Pause.PauseView" preserve="all" />
+    <type fullname="Game.UI.Screens.Profile.ProfilePopupView" preserve="all" />
+    <type fullname="Game.UI.Screens.RewardReveal.RewardRevealView" preserve="all" />
+    <type fullname="Game.UI.Screens.Settings.ConfirmPopupView" preserve="all" />
+    <type fullname="Game.UI.Screens.Settings.SettingsView" preserve="all" />
+    <type fullname="Game.UI.Screens.Shop.ProcessingOverlayView" preserve="all" />
+    <type fullname="Game.UI.Screens.Shop.ShopCardView" preserve="all" />
+    <type fullname="Game.UI.Screens.Shop.ShopView" preserve="all" />
+    <type fullname="Game.UI.Screens.Tutorial.TutorialOverlayView" preserve="all" />
+    <type fullname="Game.UI.Screens.Win.WinView" preserve="all" />
+    <type fullname="Game.UI.Transitions.TransitionCurtainView" preserve="all" />
+    <type fullname="Game.UI.Widgets.AvatarBadgeView" preserve="all" />
+    <type fullname="Game.UI.Widgets.AvatarCatalog" preserve="all" />
+    <type fullname="Game.UI.Widgets.BadgeView" preserve="all" />
+    <type fullname="Game.UI.Widgets.CoinCounterView" preserve="all" />
+    <type fullname="Game.UI.Widgets.LivesDisplayView" preserve="all" />
+    <type fullname="Game.UI.Widgets.ToggleSwitchView" preserve="all" />
+    <type fullname="Game.UI.Screens.Home.PlayButtonColors" preserve="nothing" serialized="true" />
+    <type fullname="Game.UI.Widgets.AvatarSprites" preserve="nothing" serialized="true" />
+  </assembly>
+  <assembly fullname="Unity.Addressables, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null" preserve="all">
+    <type fullname="UnityEngine.AddressableAssets.Addressables" preserve="all" />
+    <type fullname="UnityEngine.AddressableAssets.AssetReferenceT`1" preserve="nothing" serialized="true" />
+  </assembly>
+  <assembly fullname="Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="UnityEngine.Localization.Components.LocalizeStringEvent" preserve="all" />
+    <type fullname="UnityEngine.Localization.Locale" preserve="all" />
+    <type fullname="UnityEngine.Localization.Pseudo.PseudoLocale" preserve="all" />
+    <type fullname="UnityEngine.Localization.Tables.SharedTableData" preserve="all" />
+    <type fullname="UnityEngine.Localization.Tables.StringTable" preserve="all" />
+    <type fullname="UnityEngine.Localization.LocaleIdentifier" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Metadata.MetadataCollection" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Metadata.SmartFormatTag" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Tables.TableEntryData" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Metadata.FallbackLocale" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Pseudo.Accenter" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Pseudo.Encapsulator" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Pseudo.Expander" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Pseudo.PreserveTags" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Tables.DistributedUIDGenerator" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Tables.SharedTableData/SharedTableEntry" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Events.UnityEventString" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.LocalizedString" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Tables.TableEntryReference" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Localization.Tables.TableReference" preserve="nothing" serialized="true" />
+  </assembly>
+  <assembly fullname="Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="UnityEngine.Rendering.Universal.UniversalAdditionalCameraData" preserve="all" />
+    <type fullname="UnityEngine.Rendering.Universal.TemporalAA/Settings" preserve="nothing" serialized="true" />
+  </assembly>
+  <assembly fullname="Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null" preserve="all">
+    <type fullname="UnityEngine.ResourceManagement.ResourceProviders.AssetBundleProvider" preserve="all" />
+    <type fullname="UnityEngine.ResourceManagement.ResourceProviders.AtlasSpriteProvider" preserve="all" />
+    <type fullname="UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider" preserve="all" />
+    <type fullname="UnityEngine.ResourceManagement.ResourceProviders.InstanceProvider" preserve="all" />
+    <type fullname="UnityEngine.ResourceManagement.ResourceProviders.SceneProvider" preserve="all" />
+  </assembly>
+  <assembly fullname="Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="TMPro.TextMeshPro" preserve="all" />
+    <type fullname="TMPro.TextMeshProUGUI" preserve="all" />
+    <type fullname="TMPro.TMP_Dropdown" preserve="all" />
+    <type fullname="TMPro.TMP_FontAsset" preserve="all" />
+    <type fullname="TMPro.TMP_InputField" preserve="all" />
+    <type fullname="TMPro.VertexGradient" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.FaceInfo_Legacy" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.FontAssetCreationSettings" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.KerningTable" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.TMP_Character" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.TMP_Dropdown/DropdownEvent" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.TMP_Dropdown/OptionDataList" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.TMP_FontFeatureTable" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.TMP_FontWeightPair" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.TMP_InputField/OnChangeEvent" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.TMP_InputField/SelectionEvent" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.TMP_InputField/SubmitEvent" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.TMP_InputField/TextSelectionEvent" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.TMP_InputField/TouchScreenKeyboardEvent" preserve="nothing" serialized="true" />
+  </assembly>
+  <assembly fullname="UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="UnityEngine.AudioClip" preserve="all" />
+  </assembly>
+  <assembly fullname="UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="UnityEngine.Camera" preserve="all" />
+    <type fullname="UnityEngine.Cubemap" preserve="all" />
+    <type fullname="UnityEngine.GameObject" preserve="all" />
+    <type fullname="UnityEngine.LightmapSettings" preserve="all" />
+    <type fullname="UnityEngine.Material" preserve="all" />
+    <type fullname="UnityEngine.Mesh" preserve="all" />
+    <type fullname="UnityEngine.MeshFilter" preserve="all" />
+    <type fullname="UnityEngine.MeshRenderer" preserve="all" />
+    <type fullname="UnityEngine.Object" preserve="all" />
+    <type fullname="UnityEngine.RectTransform" preserve="all" />
+    <type fullname="UnityEngine.RenderSettings" preserve="all" />
+    <type fullname="UnityEngine.Shader" preserve="all" />
+    <type fullname="UnityEngine.SkinnedMeshRenderer" preserve="all" />
+    <type fullname="UnityEngine.Sprite" preserve="all" />
+    <type fullname="UnityEngine.Texture2D" preserve="all" />
+    <type fullname="UnityEngine.Transform" preserve="all" />
+    <type fullname="UnityEngine.U2D.SpriteAtlas" preserve="all" />
+    <type fullname="UnityEngine.Color" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Color32" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Events.PersistentCallGroup" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.LayerMask" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Vector2" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Vector3" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Vector4" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Events.ArgumentCache" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Events.PersistentListenerMode" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Rect" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.RectOffset" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.Vector2Int" preserve="nothing" serialized="true" />
+  </assembly>
+  <assembly fullname="UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="UnityEngine.Font" preserve="all" />
+  </assembly>
+  <assembly fullname="UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="UnityEngine.UI.AspectRatioFitter" preserve="all" />
+    <type fullname="UnityEngine.UI.Button" preserve="all" />
+    <type fullname="UnityEngine.UI.CanvasScaler" preserve="all" />
+    <type fullname="UnityEngine.UI.ContentSizeFitter" preserve="all" />
+    <type fullname="UnityEngine.UI.GraphicRaycaster" preserve="all" />
+    <type fullname="UnityEngine.UI.GridLayoutGroup" preserve="all" />
+    <type fullname="UnityEngine.UI.HorizontalLayoutGroup" preserve="all" />
+    <type fullname="UnityEngine.UI.Image" preserve="all" />
+    <type fullname="UnityEngine.UI.LayoutElement" preserve="all" />
+    <type fullname="UnityEngine.UI.RawImage" preserve="all" />
+    <type fullname="UnityEngine.UI.RectMask2D" preserve="all" />
+    <type fullname="UnityEngine.UI.ScrollRect" preserve="all" />
+    <type fullname="UnityEngine.UI.Toggle" preserve="all" />
+    <type fullname="UnityEngine.UI.VerticalLayoutGroup" preserve="all" />
+    <type fullname="UnityEngine.UI.MaskableGraphic/CullStateChangedEvent" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.UI.AnimationTriggers" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.UI.Button/ButtonClickedEvent" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.UI.ColorBlock" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.UI.Navigation" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.UI.ScrollRect/ScrollRectEvent" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.UI.SpriteState" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.UI.Toggle/ToggleEvent" preserve="nothing" serialized="true" />
+  </assembly>
+  <assembly fullname="UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="UnityEngine.Canvas" preserve="all" />
+    <type fullname="UnityEngine.CanvasGroup" preserve="all" />
+    <type fullname="UnityEngine.CanvasRenderer" preserve="all" />
+  </assembly>
+  <assembly fullname="UnityEngine.TextCoreFontEngineModule">
+    <type fullname="UnityEngine.TextCore.FaceInfo" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.TextCore.Glyph" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.TextCore.GlyphMetrics" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.TextCore.GlyphRect" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.TextCore.LowLevel.GlyphAdjustmentRecord" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord" preserve="nothing" serialized="true" />
+    <type fullname="UnityEngine.TextCore.LowLevel.GlyphValueRecord" preserve="nothing" serialized="true" />
+  </assembly>
+</linker>
