@@ -6,6 +6,10 @@
     <type fullname="Game.Presentation.Clubs.TownStage" preserve="all" />
     <type fullname="Game.Presentation.Input.WorldInputReceiver" preserve="all" />
     <type fullname="Game.Presentation.Input.WorldPhysicsRaycaster" preserve="all" />
+    <type fullname="Game.Presentation.Matches.Backstage.BackstageFigure" preserve="all" />
+    <type fullname="Game.Presentation.Matches.Backstage.BackstageSet" preserve="all" />
+    <type fullname="Game.Presentation.Matches.Backstage.BackstageStage" preserve="all" />
+    <type fullname="Game.Presentation.Matches.Replays.MatchReplayStage" preserve="all" />
     <type fullname="Game.Presentation.Matches.View.AssistantBooth" preserve="all" />
     <type fullname="Game.Presentation.Matches.View.MatchFigure" preserve="all" />
     <type fullname="Game.Presentation.Matches.View.MatchStage" preserve="all" />
@@ -67,20 +71,37 @@
     <type fullname="Game.UI.Screens.Lives.OutOfLivesView" preserve="all" />
     <type fullname="Game.UI.Screens.Loading.LoadingRetryView" preserve="all" />
     <type fullname="Game.UI.Screens.LoseLife.LoseLifeView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.AnswerButtonView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.BackstageView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.ChangesPanelView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.CharacterSignView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.DiscView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.FeedRowView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.FeedView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.FlatPitchView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.HalfTimeView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchBannerView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchChoiceRow" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchCommentView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchControlsView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchDockView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchHudView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchPanel" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchPlayerCard" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchReasonRow" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchReplayView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchResultView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchSettingsView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchStatisticRow" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.MatchSummaryView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchWatchView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.MatchWipeView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.PlayerStripView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.PlayerTagView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.SavedPlansView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.StripChipView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.TacticsPanelView" preserve="all" />
+    <type fullname="Game.UI.Screens.Matches.TeamSheetView" preserve="all" />
     <type fullname="Game.UI.Screens.Matches.TouchlineView" preserve="all" />
     <type fullname="Game.UI.Screens.MessagePopupView" preserve="all" />
     <type fullname="Game.UI.Screens.Offer.OfferPopupView" preserve="all" />
@@ -151,7 +172,10 @@
     <type fullname="TMPro.VertexGradient" preserve="nothing" serialized="true" />
     <type fullname="TMPro.FaceInfo_Legacy" preserve="nothing" serialized="true" />
     <type fullname="TMPro.FontAssetCreationSettings" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.GlyphAnchorPoint" preserve="nothing" serialized="true" />
     <type fullname="TMPro.KerningTable" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.MarkPositionAdjustment" preserve="nothing" serialized="true" />
+    <type fullname="TMPro.MarkToBaseAdjustmentRecord" preserve="nothing" serialized="true" />
     <type fullname="TMPro.TMP_Character" preserve="nothing" serialized="true" />
     <type fullname="TMPro.TMP_Dropdown/DropdownEvent" preserve="nothing" serialized="true" />
     <type fullname="TMPro.TMP_Dropdown/OptionDataList" preserve="nothing" serialized="true" />
