@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasta Dünya</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍰</text></svg>">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body class="menu">
+<canvas id="c"></canvas>
+
+<div id="hud">
+  <div class="tl">
+    <div class="kcal"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M4 22 40 4l20 12v30L24 54 4 42z" fill="#5d1822"/><path d="M4 22 40 4l20 12-36 16z" fill="#fff1da"/><path d="M24 32 60 16v7L24 39zM4 22l20 10v7L4 29z" fill="#ffe3c0"/><path d="M24 42l36-15v5L24 47zM4 32l20 10v5L4 37z" fill="#ffd9c4"/><path d="M24 44l36-15v2L24 46zM4 34l20 10v2L4 36z" fill="#d6263c"/><circle cx="36" cy="12" r="6.5" fill="#d6263c"/></svg><b id="kcal">0</b><span>kalori</span><span id="boy" title="Boyunuz">1×</span></div>
+    <div class="bar"><i id="nextbar"></i></div>
+    <div class="sub"><span id="nexttool"></span><span id="ratio"></span></div>
+    <div id="sekerkutu" title="Şeker: dükkânda yetenek ve atıştırmalık alır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l5 3v4l-5 3zM22 7l-5 3v4l5 3z" fill="#ffc7d6" stroke="#a83a5c" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="6.4" fill="#ff7f9f" stroke="#a83a5c" stroke-width="1.6"/><path d="M8.5 10q3.500-3 7 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><b id="seker">0</b><span>Şeker</span></div>
+    <div id="takip" hidden></div>
+  </div>
+  <div class="tr"><canvas id="map" width="150" height="150"></canvas><div id="kaos" hidden></div><ol id="board"></ol></div>
+  <div id="dot"><i></i></div>
+  <div id="hint"></div>
+  <div id="gain"></div>
+  <div id="olay" hidden><div><b id="olayad"></b><span id="olaysure"></span></div><p id="olaynot"></p><div class="bar"><i id="olaybar"></i></div></div>
+  <div id="yol" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 19 12 15 3 19z"/></svg><span></span></div>
+  <div id="toasts"></div>
+  <div id="bolge" hidden><h2 id="bolgead">Kırıntı Köyü</h2><span id="bolgeyuzde">%0 yendi</span></div>
+  <div id="yetsarj" hidden><u></u><i></i></div>
+  <div id="kap" hidden><i></i><u></u></div>
+  <div class="bl"><img id="toolicon" alt=""><div><div id="toolname"></div><div class="tip"><kbd id="toolkey">Q</kbd><span id="toolhint"></span></div><div id="tooldots"></div></div><div id="yet"><div class="halka"><img alt=""><kbd>F</kbd></div><div><b></b><span></span></div></div></div>
+  <button class="br" id="upbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7M5 19l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Dükkân <b id="pts"></b><kbd>U</kbd></button>
+  <button class="br" id="jbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Defter<kbd>J</kbd></button>
+  <div id="chat"></div>
+  <input id="say" maxlength="90" placeholder="Mesaj yaz, Enter ile gönder" autocomplete="off">
+</div>
+
+<section id="join" class="screen">
+  <div class="card">
+    <h1>Pasta Dünya</h1>
+    <p class="lead">Ofiste doğum günü vardı. Siz küçüldünüz, dünya pastaya döndü. Normal boyunuza dönmek için bütün gezegeni yiyin.</p>
+    <form id="form">
+      <label for="name">Adın</label>
+      <input id="name" maxlength="16" required autocomplete="off" placeholder="Örn. Deniz">
+      <span class="lab">Rengin</span><div id="colors" class="row"></div>
+      <span class="lab">Şapkan</span><div id="hats" class="row"></div>
+      <button class="go" id="go">Pastaya dal</button>
+    </form>
+    <div id="invite"></div>
+  </div>
+</section>
+
+<section id="load" class="screen" hidden><div class="card small"><h2 id="loadt">Pasta fırında</h2><div class="bar big"><i id="loadbar"></i></div></div></section>
+
+<section id="pause" class="screen" hidden>
+  <div class="card">
+    <h2>Mola</h2>
+    <button class="go" id="resume">Yemeye devam et</button>
+    <div class="cols">
+      <div>
+        <h3>Ayarlar</h3>
+        <label class="set">Fare hassasiyeti <input type="range" id="sens" min=".2" max="3" step=".05"></label>
+        <label class="set">Görüş açısı <input type="range" id="fov" min="55" max="100" step="1"></label>
+        <label class="set">Dikey ekseni ters çevir <input type="checkbox" id="inv"></label>
+        <label class="set">Lokma sarsıntısı <input type="range" id="sars" min="0" max="1" step=".05"></label>
+        <label class="set">Ses <input type="checkbox" id="snd"></label>
+        <label class="set">Müzik <input type="range" id="muz" min="0" max="1" step=".05"></label>
+        <label class="set">Grafik <select id="gfx"><option value="dusuk">Düşük (hızlı)</option><option value="orta">Orta</option><option value="yuksek">Yüksek</option></select></label>
+        <div class="set" id="fps"></div>
+      </div>
+      <div>
+        <h3>Tuşlar</h3>
+        <dl><dt>Yürü</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd><dt>Koş / Zıpla / Eğil</dt><dd><kbd>Shift</kbd><kbd>Boşluk</kbd><kbd>C</kbd></dd><dt>Ye (basılı tut)</dt><dd><kbd>Sol tık</kbd><kbd>E</kbd></dd><dt>Alet değiştir</dt><dd><kbd>Q</kbd><kbd>1-0</kbd><kbd>Tekerlek</kbd></dd><dt>Yetenek</dt><dd><kbd>Sağ tık</kbd><kbd>F</kbd></dd><dt>Dükkân</dt><dd><kbd>U</kbd></dd><dt>Defter</dt><dd><kbd>J</kbd><kbd>Tab</kbd></dd><dt>Sohbet</dt><dd><kbd>Enter</kbd></dd><dt>Sıkıştım</dt><dd><kbd>R</kbd></dd></dl>
+      </div>
+    </div>
+    <h3>Yeni oyun <small>herkes için sıfırlar</small></h3>
+    <div id="paces" class="row"></div>
+  </div>
+</section>
+
+<section id="ups" class="screen" hidden><div class="card genis"><div class="ust"><h2>Dükkân</h2><div id="dtabs"></div><div class="cuz"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l5 3v4l-5 3zM22 7l-5 3v4l5 3z" fill="#ffc7d6" stroke="#a83a5c" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="6.4" fill="#ff7f9f" stroke="#a83a5c" stroke-width="1.6"/><path d="M8.5 10q3.500-3 7 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><b id="dseker">0</b> Şeker</span><span><b id="dpuan">0</b> puan</span></div></div><div id="uplist"></div><button class="go" id="upclose">Yemeye devam et</button></div></section>
+
+<section id="defter" class="screen" hidden><div class="card genis"><div class="ust"><h2>Defter</h2><div id="tabs"></div></div><div id="sayfa"></div><button class="go" id="defkapat">Yemeye devam et</button></div></section>
+
+<div id="final" hidden><i id="fkara"></i><i id="fisik"></i><canvas id="fkon"></canvas><div id="fyazi"><h2 id="fbas"></h2><p id="falt"></p></div><div id="fuf" hidden><div id="fkim"></div><div id="fbar"><i id="fcubuk"></i></div><p id="fsay"></p></div></div>
+
+<section id="end" class="screen" hidden><div class="card"><h1>Afiyet olsun!</h1><p class="lead" id="endinfo"></p><div id="awards"></div><h3>Bir pasta daha?</h3><div id="paces2" class="row"></div></div></section>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
